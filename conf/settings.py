@@ -190,7 +190,17 @@ USE_TZ = True
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/6.0/howto/static-files/
 
-STATIC_URL = 'static/'
+# Assoluto: il prefisso dietro proxy lo aggiunge PrefixedStaticFilesStorage a ogni richiesta.
+STATIC_URL = '/static/'
+
+STORAGES = {
+    "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
+    "staticfiles": {"BACKEND": "conf.proxy_prefix.PrefixedStaticFilesStorage"},
+}
+
+# Nomi propri: sotto dashboard.qntech.it l'app condivide il dominio con altre app Django.
+SESSION_COOKIE_NAME = 'np_sessionid'
+CSRF_COOKIE_NAME = 'np_csrftoken'
 
 STATIC_ROOT = DATA_DIR / 'static/'
 

@@ -13,4 +13,6 @@ from django.core.wsgi import get_wsgi_application
 
 os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'conf.settings')
 
-application = get_wsgi_application()
+from conf.proxy_prefix import forwarded_prefix_middleware  # noqa: E402
+
+application = forwarded_prefix_middleware(get_wsgi_application())
